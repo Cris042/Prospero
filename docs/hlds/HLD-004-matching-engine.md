@@ -161,7 +161,7 @@ A implantação é coordenada: pausar processamento, aplicar expansões FO/MO e 
 
 Na RF09b, o consumidor cria span próprio a partir do contexto W3C do comando e propaga o contexto ativo nos headers Kafka dos eventos publicados. O payload serializado pelo núcleo permanece determinístico, inclusive em replay; spans não participam de IDs, hashes, regras de negócio ou checkpoint. Falhas encerram o escopo com status de erro sem registrar payload na telemetria.
 
-A primeira comparação pareada da V01b, sem/habilitando o aviso pós-commit na mesma imagem, está no [PR #53](https://github.com/mclovin137/Prospero/pull/53) e no roadmap. O limite superior do p99 da boleta caiu, mas ainda não comprova a meta estrita de 50 ms; o matching ficou indicativamente abaixo de 1 ms. Os três snapshots agregados após o tráfego não substituem medida prolongada de custo ocioso ou fontes de SQL. RNF04 e V01 integral continuam pendentes.
+A primeira comparação pareada da V01b, sem/habilitando o aviso pós-commit na mesma imagem, está no [PR #53](https://github.com/Cris042/Prospero/pull/53) e no roadmap. O limite superior do p99 da boleta caiu, mas ainda não comprova a meta estrita de 50 ms; o matching ficou indicativamente abaixo de 1 ms. Os três snapshots agregados após o tráfego não substituem medida prolongada de custo ocioso ou fontes de SQL. RNF04 e V01 integral continuam pendentes.
 
 ## Proveniência viva — preparação RF10a
 
@@ -183,7 +183,7 @@ A comparação pareada acima foi aposentada: o #53 está integrado (urgência li
 
 ## Comando e eventos de cancelamento — RF10c2
 
-O adaptador aceita `CANCELAR_ORDEM` v1 do MO e despacha para `cancelarManual`. Responde com `ORDEM_ENCERRADA CANCELADA_MANUAL` (apenas em `APLICADO`) e `CANCELAMENTO_DECIDIDO`, último evento do comando, no envelope v5 do [ADR-013](../adrs/ADR-013-matching-execucao.md#catálogo-v5-e-leitores-de-cancelamento--rf10c2-2026-10-27). O id do comando é deduplicado por um mapa limitado a 30.000 entradas, reconstruído pelo replay; v1–v4 permanecem byte a byte. O MO produz o comando desde a coordenação do cancelamento ([PR #64](https://github.com/mclovin137/Prospero/pull/64)), e o FO emite a solicitação desde a API e a tela ([PR #65](https://github.com/mclovin137/Prospero/pull/65)).
+O adaptador aceita `CANCELAR_ORDEM` v1 do MO e despacha para `cancelarManual`. Responde com `ORDEM_ENCERRADA CANCELADA_MANUAL` (apenas em `APLICADO`) e `CANCELAMENTO_DECIDIDO`, último evento do comando, no envelope v5 do [ADR-013](../adrs/ADR-013-matching-execucao.md#catálogo-v5-e-leitores-de-cancelamento--rf10c2-2026-10-27). O id do comando é deduplicado por um mapa limitado a 30.000 entradas, reconstruído pelo replay; v1–v4 permanecem byte a byte. O MO produz o comando desde a coordenação do cancelamento ([PR #64](https://github.com/Cris042/Prospero/pull/64)), e o FO emite a solicitação desde a API e a tela ([PR #65](https://github.com/Cris042/Prospero/pull/65)).
 
 ## Latência no entorno do ME — V02-6
 

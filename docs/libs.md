@@ -22,6 +22,7 @@ Versões registradas nos POMs, lockfile e imagens Compose. Atualizar este docume
 | Vitest / Playwright | 5.0.5 / 1.64.1 | Testes de componentes / navegador |
 | ExcelJS / yauzl | 4.4.0 / 3.4.0 | Runner XLSX Node (fora do bundle); preflight ZIP limitado, package-lock |
 | UUID (override ExcelJS) | 11.1.1 | Correção GHSA-w5hq-g745-h8pq; API CommonJS v4 usada pelo ExcelJS |
+| unzipper (override ExcelJS) | 0.12.5 | Correção GHSA-2756-j7rr-9464; usado pelo leitor em fluxo do ExcelJS |
 | Prettier | 3.9.10 | Formatação frontend |
 | Nginx | 1.28.0-alpine | Imagem runtime frontend |
 | PostgreSQL / Redis | 16.14-alpine / 8.2.2-alpine | Bancos isolados / projeção futura |
@@ -32,8 +33,8 @@ Versões registradas nos POMs, lockfile e imagens Compose. Atualizar este docume
 | ai-memory | 3.1.0 | CLI e container separado; [guia](rules.md#memória-e-retomada) |
 | actions/upload-artifact | 7.0.2 | Capturas PNG Playwright por sete dias na CI; commit `cf430e030ddbb5b0abf93d22962f4752f3646cd9`, [origem oficial](https://github.com/actions/upload-artifact/tree/cf430e030ddbb5b0abf93d22962f4752f3646cd9) |
 | Gitleaks / Trivy | 8.30.1 / 0.76.0 | CI; imagens fixadas por digest |
-| Go | 1.27.3 | Módulo `ferramentas/carga`; API e executor técnicos com biblioteca padrão, sem módulos runtime externos |
-| Imagem builder Go | 1.27.3-bookworm | Dockerfile e CI; digest `sha256:21ade014faf952365b9ecbd8dbdb87176fbacb82fac9fb132d9f2a7b8cc3f132`; runtime `scratch`, binário estático sem shell |
+| Go | 1.27.5 | Módulo `ferramentas/carga`; API e executor técnicos com biblioteca padrão, sem módulos runtime externos |
+| Imagem builder Go | 1.27.5-bookworm | Dockerfile e CI; digest `sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e`; runtime `scratch`, binário estático sem shell |
 | govulncheck | 1.8.0 | Scanner oficial de desenvolvimento/CI, instalado por versão e verificado pelo Go checksum database; fora do módulo runtime |
 
 ## Pendências
@@ -42,7 +43,7 @@ Runner XLSX implementado na P03, com aceite/PR no roadmap. DDD, SAGA e Object Ca
 
 ## Go e ferramentas de carga — adoção P06
 
-Go 1.27.3 e `net/http` com executor nativo restrito foram adotados conforme [ADR-006](adrs/ADR-006-api-carga.md). O módulo independente usa somente biblioteca padrão em runtime; não instala Huma, Vegeta ou cliente Prometheus. A exposição textual de métricas tem nomes e labels finitos, com séries de recursos obtidas do processo; API e gerador compartilham essas medições. [HLD-006](hlds/HLD-006-api-carga.md) registra limites, contrato, fontes e pendências da etapa A. Não equivale a capacidade financeira ou RNF04 comprovado.
+Go 1.27.5 e `net/http` com executor nativo restrito foram adotados conforme [ADR-006](adrs/ADR-006-api-carga.md). O módulo independente usa somente biblioteca padrão em runtime; não instala Huma, Vegeta ou cliente Prometheus. A exposição textual de métricas tem nomes e labels finitos, com séries de recursos obtidas do processo; API e gerador compartilham essas medições. [HLD-006](hlds/HLD-006-api-carga.md) registra limites, contrato, fontes e pendências da etapa A. Não equivale a capacidade financeira ou RNF04 comprovado.
 
 Experimento descartável com Go 1.27.2, Huma 2.39.1/humago e Vegeta 12.12.0: contratos válidos/negativos, sanitização e OpenAPI; streaming contínuo demonstrou que `MaxBody` limita retenção, mas mantém drenagem, e `Stop` não abortou imediatamente a leitura. Executor nativo usa leitura limitada e contexto cancelável; a decisão e os limites de interpretação ficam no ADR. Essas dependências pertencem somente ao experimento fora do repositório.
 
@@ -54,13 +55,13 @@ Docker Engine 29.1.3, Compose 2.40.3. Java do host é 25; builds Java 26 usam co
 
 ## Override de segurança
 
-Go 1.27.3 substitui 1.27.2 no módulo/builder/CI para corrigir [GO-2026-6809](https://pkg.go.dev/vuln/GO-2026-6809), detectada pelo govulncheck em 2026-10-21. O digest do índice OCI foi conferido no registry oficial `library/golang`; o histórico do experimento em 1.27.2 permanece inalterado. A atualização mantém código e contratos da ferramenta de carga; resultados do scanner e regressões ficam no PR #27.
+Go 1.27.3 substitui 1.27.2 no módulo/builder/CI para corrigir [GO-2026-6809](https://pkg.go.dev/vuln/GO-2026-6809), detectada pelo govulncheck em 2026-10-21. O digest do índice OCI foi conferido no registry oficial `library/golang`; o histórico do experimento em 1.27.2 permanece inalterado. A atualização mantém código e contratos da ferramenta de carga; resultados do scanner e regressões ficam no PR #27. Em 2026-12-24, 1.27.5 substituiu 1.27.3 pelos achados GO-2026-7052, 7051, 7049, 7038 e 6859.
 
-O robô formador (RF05d.2, `ferramentas/robo`) reutiliza o mesmo builder Go 1.27.3 fixado por digest, imagem final `scratch` e verificações da CI (`gofmt`, `go vet`, `go test -race`, govulncheck 1.8.0); somente biblioteca padrão, incluindo `time/tzdata` embutido para a sessão em America/Sao_Paulo. Nenhuma dependência nova.
+O robô formador (RF05d.2, `ferramentas/robo`) reutiliza o mesmo builder Go 1.27.5 fixado por digest, imagem final `scratch` e verificações da CI (`gofmt`, `go vet`, `go test -race`, govulncheck 1.8.0); somente biblioteca padrão, incluindo `time/tzdata` embutido para a sessão em America/Sao_Paulo. Nenhuma dependência nova.
 
 LZ4 1.11.4 substitui 1.11.1 gerida transitivamente pelo baseline. A auditoria Trivy identificou CVE-2026-106451; o [advisory do mantenedor](https://github.com/yawkat/lz4-java/security/advisories/GHSA-mcr4-qmvw-px4g) indica correção em 1.11.4. Reavaliar e remover o override quando o BOM passar a incorporar uma versão corrigida. O scanner classificou HIGH; o mantenedor classifica LOW e condiciona a exploração ao ambiente de diretório temporário compartilhado.
 
-snappy-java 1.1.10.9 e Guava 33.7.2-jre substituem 1.1.10.8 e 33.6.0-jre geridas transitivamente pelo BOM do Quarkus (cliente Kafka e bibliotecas do baseline) nos quatro serviços. Em 2026-10-27 a auditoria Trivy da CI passou a reprovar CVE-2026-108106 e CVE-2026-93451 (snappy-java) e CVE-2026-102554 (Guava), com correção nessas versões, publicadas no Maven Central. O override fica no `dependencyManagement` de cada `pom.xml`, junto ao do LZ4; reavaliar e remover quando o BOM incorporar versões corrigidas. Nenhuma API dessas bibliotecas é usada diretamente pelo código do Próspero.
+snappy-java 1.1.10.9 e Guava 33.7.2-jre substituem 1.1.10.8 e 33.6.0-jre geridas transitivamente pelo BOM do Quarkus (cliente Kafka e bibliotecas do baseline) nos quatro serviços. Em 2026-10-27 a auditoria Trivy da CI passou a reprovar CVE-2026-108106 e CVE-2026-93451 (snappy-java) e CVE-2026-102554 (Guava), com correção nessas versões, publicadas no Maven Central. O override fica no `dependencyManagement` de cada `pom.xml`, junto ao do LZ4; reavaliar e remover quando o BOM incorporar versões corrigidas. Nenhuma API dessas bibliotecas é usada diretamente pelo código do Próspero. Em 2026-12-24, pelo mesmo motivo, kafka-clients 4.2.2 passou a substituir a 4.2.1 do BOM (CVE-2026-110985, CVE-2026-111108 e CVE-2026-111115).
 
 ## Leitura XLSX
 

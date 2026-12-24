@@ -47,6 +47,6 @@ for ferramenta in carga robo; do
     --read-only --tmpfs /tmp:rw,exec,size=805306368 \
     -e GOCACHE=/tmp/go-build -e GOPATH=/tmp/go -e GOBIN=/tmp/bin -e GOTOOLCHAIN=local \
     -v "$PWD/ferramentas/$ferramenta:/src:ro" -w /src \
-    golang:1.27.3-bookworm@sha256:21ade014faf952365b9ecbd8dbdb87176fbacb82fac9fb132d9f2a7b8cc3f132 sh -ec 'go install golang.org/x/vuln/cmd/govulncheck@v1.8.0; /tmp/bin/govulncheck ./...'
+    golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e sh -ec 'go install golang.org/x/vuln/cmd/govulncheck@v1.8.0; /tmp/bin/govulncheck ./...'
 done
 printf '%s\n' 'Segurança: inventário, fronteiras, dependências e segredos verificados.'
