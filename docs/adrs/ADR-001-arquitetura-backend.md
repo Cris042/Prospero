@@ -3,7 +3,7 @@
 - Data: 2026-10-16
 - Estado: aceita; implementação pendente
 - Decisor: usuário
-- Origem: planejamento do Prospero e [proposta histórica no Git](https://github.com/mclovin137/Prospero/blob/c84aea222a17c28422e0050df9f477b487980470/prospero-arquitetura.md), seções 5, 6 e 14.
+- Origem: planejamento do Prospero e [proposta histórica no Git](https://github.com/Cris042/Prospero/blob/c84aea222a17c28422e0050df9f477b487980470/prospero-arquitetura.md), seções 5, 6 e 14.
 
 ## Contexto
 

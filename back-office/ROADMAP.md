@@ -4,7 +4,7 @@
 
 Registrar negócios, calcular posições e resultados e simular liquidação. Comunicação com outros serviços somente por Kafka; persistência exclusiva em `postgres-back-office`, banco/usuário `prospero_bo`. Este roteiro detalha a participação do componente nas tarefas do [roadmap global](../docs/roadmap.md); não cria PRs duplicados para o mesmo RF.
 
-A fundação P02 foi validada localmente e integrada pelo PR #1: Quarkus/Java 26, build independente, Flyway, JPA configurado, DTO de identidade, saúde e OpenAPI. RF07 integrada pelo PR #42 acrescentou projeção idempotente de negócios/posições/cotação, API autenticada e migração V2 aditiva; a RF08b (integrada pelo PR #45) acrescenta V3 com fatos econômicos, razão D0 append-only, liquidação pendente e `GET /api/v1/negocios`/`/api/v1/razao` (escopo `razao:leitura`); RF08d implementa data de movimento, liquidação D+2 em lotes e outbox no [PR #47](https://github.com/mclovin137/Prospero/pull/47), integrada; conciliação e tela RF08e em andamento.
+A fundação P02 foi validada localmente e integrada pelo PR #1: Quarkus/Java 26, build independente, Flyway, JPA configurado, DTO de identidade, saúde e OpenAPI. RF07 integrada pelo PR #42 acrescentou projeção idempotente de negócios/posições/cotação, API autenticada e migração V2 aditiva; a RF08b (integrada pelo PR #45) acrescenta V3 com fatos econômicos, razão D0 append-only, liquidação pendente e `GET /api/v1/negocios`/`/api/v1/razao` (escopo `razao:leitura`); RF08d implementa data de movimento, liquidação D+2 em lotes e outbox no [PR #47](https://github.com/Cris042/Prospero/pull/47), integrada; conciliação e tela RF08e em andamento.
 
 ## Entregas
 
