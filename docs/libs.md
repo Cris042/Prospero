@@ -22,6 +22,7 @@ Versões registradas nos POMs, lockfile e imagens Compose. Atualizar este docume
 | Vitest / Playwright | 5.0.5 / 1.64.1 | Testes de componentes / navegador |
 | ExcelJS / yauzl | 4.4.0 / 3.4.0 | Runner XLSX Node (fora do bundle); preflight ZIP limitado, package-lock |
 | UUID (override ExcelJS) | 11.1.1 | Correção GHSA-w5hq-g745-h8pq; API CommonJS v4 usada pelo ExcelJS |
+| unzipper (override ExcelJS) | 0.12.5 | Correção GHSA-2756-j7rr-9464; usado pelo leitor em fluxo do ExcelJS |
 | Prettier | 3.9.10 | Formatação frontend |
 | Nginx | 1.28.0-alpine | Imagem runtime frontend |
 | PostgreSQL / Redis | 16.14-alpine / 8.2.2-alpine | Bancos isolados / projeção futura |
