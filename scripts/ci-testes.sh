@@ -60,7 +60,7 @@ for ferramenta in carga robo; do
     --network=none --read-only --tmpfs /tmp:rw,exec,size=536870912 \
     -e GOCACHE=/tmp/go-build -e GOTMPDIR=/tmp -e GOTOOLCHAIN=local -e CGO_ENABLED=1 \
     -v "$PWD/ferramentas/$ferramenta:/src:ro" -w /src \
-    golang:1.27.3-bookworm@sha256:21ade014faf952365b9ecbd8dbdb87176fbacb82fac9fb132d9f2a7b8cc3f132 go test -race -count=1 ./...
+    golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e go test -race -count=1 ./...
 done
 npm --prefix frontend ci --no-fund --no-audit
 npm --prefix frontend run test:proxy
